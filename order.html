@@ -61,9 +61,11 @@
         "\n\nName: " + document.getElementById("c-name").value +
         "\nPhone: " + document.getElementById("c-phone").value +
         "\nAddress: " + document.getElementById("c-address").value;
-      location.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + SELLER +
-        "&su=" + encodeURIComponent("New Masé order") +
-        "&body=" + encodeURIComponent(body);
+      const subject = encodeURIComponent("New Masé order");
+      const text = encodeURIComponent(body);
+      location.href = /Android|iPhone|iPad/i.test(navigator.userAgent)
+        ? "mailto:" + SELLER + "?subject=" + subject + "&body=" + text
+        : "https://mail.google.com/mail/?view=cm&fs=1&to=" + SELLER + "&su=" + subject + "&body=" + text;
     }
   </script>
 </body>

@@ -244,3 +244,12 @@
     }`;
   document.head.appendChild(style);
 })();
+// mobile: full banner
+(function () {
+  const style = document.createElement("style");
+  style.textContent = `
+    @media (max-width: 650px) {
+      body .hero { background-size: 100% auto; background-position: top center; padding: calc(56vw + 16px) 14px 30px; }
+    }`;
+  document.head.appendChild(style);
+})();

@@ -281,7 +281,7 @@ if (document.getElementById("others")) {
       const id = card.querySelector("img").getAttribute("src").replace(".jpg", "");
       const skin = P[id].skin.toLowerCase();
       const ok = !combos
-        && (!pick.skin || skin.includes(pick.skin.toLowerCase()) || skin.includes("all skin"))
+        && (!pick.skin || skin.includes(pick.skin.toLowerCase()))
         && (!pick.concern || CONCERNS[pick.concern].includes(id))
         && (!pick.list || COLLECTIONS[pick.list].includes(id));
       card.hidden = !ok;
