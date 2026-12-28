@@ -579,3 +579,8 @@ body::before {
 body::after {
   content: "    ❀\A✿\A\A      ✿\A\A  ❀\A    ✿\A\A❀\A      ✿\A\A  ❀";
 }
+/* remove footer hearts */
+body footer::before,
+body footer::after {
+  display: none !important;
+}
