@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order | Masé Skincare</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .order { max-width: 450px; margin: 0 auto; padding: 30px 20px 60px; text-align: center; }
+    .order input, .order textarea { width: 100%; margin-bottom: 12px; padding: 12px 18px; border: 1px solid #b68c8d; border-radius: 20px; font-family: inherit; }
+    .order { position: relative; }
+    .back { position: absolute; top: 30px; left: 20px; width: 36px; height: 36px; border: 1px solid #b68c8d; border-radius: 50%; color: #735451; font-size: 18px; line-height: 34px; text-decoration: none; }
+    .back:hover { background: #735451; color: #fff5ee; }
+    .order h2 { padding: 0 45px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+      <span class="flower">✿</span>
+      <span><b>Masé</b><small>SKINCARE</small></span>
+    </div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="index.html#contact">Contact</a>
+      <span class="cart">♡ Cart: <span id="count">0</span></span>
+    </div>
+  </nav>
+
+  <section class="order">
+    <a href="cart.html" class="back" aria-label="Back to cart">←</a>
+    <h2>Place Your Order</h2>
+    <form onsubmit="sendOrder(event)">
+      <input id="c-name" placeholder="Your name" required>
+      <input id="c-phone" type="tel" placeholder="Phone number" pattern="[0-9]{10}" title="10 digit number" required>
+      <textarea id="c-address" rows="4" placeholder="Delivery address" required></textarea>
+      <button class="add-btn">Place Order</button>
+    </form>
+  </section>
+
+  <script src="script.js"></script>
+  <script>
+    const SELLER = "masee.mac73@gmail.com";
+
+    function sendOrder(e) {
+      e.preventDefault();
+      const cart = getCart();
+      let lines = "", total = 0;
+      for (const id in cart) {
+        if (!P[id]) continue;
+            const only = new URLSearchParams(location.search).get("id");
+        if (only && id !== only) continue;
+        lines += title(id) + " x " + cart[id] + " = ₹" + P[id].price * cart[id] + "\n";
+        total += P[id].price * cart[id];
+      }
+      if (!lines) return alert("Your cart is empty.");
+
+      const body = lines + "\nTotal: ₹" + total +
+        "\n\nName: " + document.getElementById("c-name").value +
+        "\nPhone: " + document.getElementById("c-phone").value +
+        "\nAddress: " + document.getElementById("c-address").value;
+      location.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + SELLER +
+        "&su=" + encodeURIComponent("New Masé order") +
+        "&body=" + encodeURIComponent(body);
+    }
+  </script>
+</body>
+</html>

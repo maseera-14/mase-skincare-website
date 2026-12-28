@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Cart | Masé Skincare</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cart-box {
+      position: relative;
+      text-align: center;
+      padding: 30px max(75px, calc(50% - 350px)) 60px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 12px;
+      padding: 12px;
+      background: #fffdfb;
+      border-radius: 15px;
+      text-align: left;
+    }
+    .row img { width: 80px; border-radius: 10px; }
+    .row div { flex: 1; }
+    .back {
+      position: absolute;
+      top: 30px;
+      left: max(75px, calc(50% - 350px));
+      width: 44px;
+      height: 44px;
+      border: 1px solid #b68c8d;
+      border-radius: 50%;
+      color: #735451;
+      font-size: 22px;
+      line-height: 42px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .back:hover { background: #735451; color: #fff5ee; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+      <span class="flower">✿</span>
+      <span><b>Masé</b><small>SKINCARE</small></span>
+    </div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="index.html#contact">Contact</a>
+      <span class="cart">♡ Cart: <span id="count">0</span></span>
+    </div>
+  </nav>
+
+  <section class="cart-box">
+    <a href="shop.html" class="back" aria-label="Back to products">←</a>
+    <h2>Your Cart</h2>
+    <div id="items"></div>
+    <h3 id="total"></h3>
+    <button id="clear" class="add-btn" onclick="clearCart()">Remove All</button>
+    <button class="add-btn" onclick="location.href='order.html'">Order Now</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

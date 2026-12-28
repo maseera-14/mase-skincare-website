@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product | Masé Skincare</title>
+  <link rel="stylesheet" href="style.css">
+  <style>.detail img { height: auto; }</style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+      <span class="flower">✿</span>
+      <span><b>Masé</b><small>SKINCARE</small></span>
+    </div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="index.html#contact">Contact</a>
+      <span class="cart">♡ Cart: <span id="count">0</span></span>
+    </div>
+  </nav>
+
+  <section class="detail">
+    <a href="shop.html" class="back" aria-label="Back to products">←</a>
+    <h1 id="p-name"></h1>
+    <img id="p-img" src="" alt="">
+    <div>
+      <h2 id="p-price"></h2>
+      <p><b>Skin type:</b> <span id="p-skin"></span></p>
+      <p><b>How much:</b> <span id="p-amount"></span></p>
+      <p><b>How to use:</b> <span id="p-use"></span></p>
+      <p><b>How often:</b> <span id="p-often"></span></p>
+      <p><small>Do a patch test before first use.</small></p>
+      <button class="add-btn" onclick="addToCart()">Add to Cart +</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+  <script src="chatbot.js"></script>
+  <script>
+    const asked = new URLSearchParams(location.search).get("id");
+    const id = P[asked] ? asked : "facewash";
+    const fullName = P[id].full || title(id);
+    document.getElementById("p-img").src = id + ".jpg";
+    document.getElementById("p-img").alt = fullName;
+    document.getElementById("p-name").textContent = fullName;
+    document.getElementById("p-price").textContent = "₹" + P[id].price;
+    for (const key of ["skin", "amount", "use", "often"]) {
+      document.getElementById("p-" + key).textContent = P[id][key];
+    }
+  </script>
+</body>
+</html>

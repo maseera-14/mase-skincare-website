@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Products | Masé Skincare</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .card a { color: inherit; text-decoration: none; }
+    #others img { object-fit: contain; background: #fff; }
+    .types { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 10px; }
+    #mase img[src^="new-"] { object-fit: contain; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+      <span class="flower">✿</span>
+      <span><b>Masé</b><small>SKINCARE</small></span>
+    </div>
+    <input type="search" class="search" placeholder="Search products..." oninput="searchProducts(this.value)">
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="index.html#contact">Contact</a>
+      <span class="cart">♡ Cart: <span id="count">0</span></span>
+    </div>
+  </nav>
+
+  <section id="shop" class="shop-section">
+    <div class="types">
+      <button class="add-btn" onclick="filterType('All')">All</button>
+      <button class="add-btn" onclick="filterType('Face Wash')">Face Wash</button>
+      <button class="add-btn" onclick="filterType('Toner')">Toner</button>
+      <button class="add-btn" onclick="filterType('Serum')">Serum</button>
+      <button class="add-btn" onclick="filterType('Moisturiser')">Moisturiser</button>
+      <button class="add-btn" onclick="filterType('Sunscreen')">Sunscreen</button>
+      <button class="add-btn" onclick="filterType('Lip Balm')">Lip Balm</button>
+      <button class="add-btn" onclick="filterType('Sheet Mask')">Sheet Mask</button>
+      <button class="add-btn" onclick="filterType('Face Mask')">Face Mask</button>
+      <button class="add-btn" onclick="filterType('Rose Water')">Rose Water</button>
+      <button class="add-btn" onclick="filterType('Aloe Gel')">Aloe Gel</button>
+    </div>
+    <div>
+      <h2>Our Products</h2>
+      <div class="grid" id="mase"></div>
+    </div>
+    <div>
+      <h2>Other Brands</h2>
+      <div class="grid" id="others"></div>
+    </div>
+  </section>
+
+  <section class="why">
+    <h2>Why Masé?</h2>
+    <div class="why-row">
+      <p>🌸<br><b>Gentle Care</b><br>For your everyday ritual</p>
+      <p>✨<br><b>Simple Routine</b><br>Cleanse, tone, hydrate</p>
+      <p>☀️<br><b>Daily Protection</b><br>Finish with sunscreen</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Masé Skincare</div>
+    <p>Nature's touch, everyday glow.</p>
+    <p>© 2026 Masé Skincare. All rights reserved.</p>
+    <p>Demo project only. Other brand names and photos belong to their respective owners.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+</html>
