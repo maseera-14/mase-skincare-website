@@ -253,3 +253,17 @@
     }`;
   document.head.appendChild(style);
 })();
+// mobile: neat cart page
+(function () {
+  const style = document.createElement("style");
+  style.textContent = `
+    @media (max-width: 650px) {
+      body .cart-box { padding: 20px 12px 50px; }
+      body .cart-box .back { left: 12px; top: 20px; }
+      body .row { gap: 8px; }
+      body .row img { width: 64px; }
+      body .row div { flex: 1 1 calc(100% - 80px); }
+      body .row .add-btn { margin: 0; padding: 8px 13px; font-size: 13px; }
+    }`;
+  document.head.appendChild(style);
+})();
